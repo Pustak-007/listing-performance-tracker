@@ -1,0 +1,495 @@
+{
+  "name": "Celestia",
+  "data_status": "documented",
+  "generated_at": "2026-12-31 11:58 UTC",
+  "market": {
+    "price_usd": 0.255949,
+    "market_cap_usd": 256815868,
+    "fdv_usd": 303285687,
+    "circulating_supply": 1003339637.198524,
+    "total_supply": 1184889990.919757,
+    "avg_daily_volume_30d_usd": 25360914.284927167
+  },
+  "retention": {
+    "volume_usdt": {
+      "D1": 13229745.2448,
+      "D7": 358093.2377,
+      "D30": 842666.1943999999
+    },
+    "retention_vs_d1": {
+      "D1": 1.0,
+      "D7": 0.027067281423332763,
+      "D30": 0.06369481640103486
+    }
+  },
+  "depth": {
+    "mid": 0.2562,
+    "spread_bps": 7.80640124902334,
+    "bands": {
+      "0.5%": {
+        "bid_usdt": 153328.55096300002,
+        "ask_usdt": 45428.915994,
+        "complete": true
+      },
+      "2.0%": {
+        "bid_usdt": 184604.676054,
+        "ask_usdt": 82280.37708,
+        "complete": true
+      }
+    }
+  },
+  "flow": {
+    "trades": 201,
+    "window_seconds": 1585.504,
+    "taker_buy_usdt": 4233.776619,
+    "taker_sell_usdt": 3214.363232,
+    "taker_buy_share": 0.5684340927663389
+  },
+  "listing_time": "2023-10-31 15:10 UTC",
+  "onchain": null,
+  "dex": null,
+  "sources": [
+    "Allocation, unlocks, inflation history: https://docs.celestia.org/learn/TIA/staking-governance-supply/",
+    "2.5% rate and 6.7% annual disinflation to 1.5%: https://cips.celestia.org/cip-041.html"
+  ],
+  "dex_note": "no EVM DEX token configured",
+  "onchain_note": "no on-chain address or listing time",
+  "tokenomics": {
+    "fdv_to_mcap": 1.1809460582085216,
+    "emissions": {
+      "kind": "issuance",
+      "note": "protocol inflation: 2.5% from v6, falling 6.7% a year to 1.5%",
+      "current_annual_rate_pct": 2.3325,
+      "base_supply": 1184889990.919757
+    },
+    "insider_pct": 53.21,
+    "unlocks": {
+      "30d": {
+        "unlock_tokens": 5581250.0,
+        "insider_tokens": 0.0,
+        "emission_tokens": 2273686.3188774586,
+        "scenario_emission_tokens": 0.0,
+        "total_tokens": 7854936.318877459,
+        "unlock_pct_of_circulating": 0.5562672691356731,
+        "emission_pct_of_circulating": 0.22661183058868625,
+        "pct_of_circulating": 0.7828790997243594,
+        "projected_circulating": 1011194573.5174015,
+        "unlock_value_usd": 1428515.35625,
+        "emission_value_usd": 581947.7396303666,
+        "value_usd": 2010463.0958803664,
+        "days_of_volume": 0.0792740779489662
+      },
+      "90d": {
+        "unlock_tokens": 16743750.0,
+        "insider_tokens": 0.0,
+        "emission_tokens": 6834156.264055729,
+        "scenario_emission_tokens": 0.0,
+        "total_tokens": 23577906.26405573,
+        "unlock_pct_of_circulating": 1.6688018074070194,
+        "emission_pct_of_circulating": 0.6811408630419233,
+        "pct_of_circulating": 2.3499426704489426,
+        "projected_circulating": 1026917543.4625797,
+        "unlock_value_usd": 4285546.06875,
+        "emission_value_usd": 1749195.4616287996,
+        "value_usd": 6034741.530378799,
+        "days_of_volume": 0.2379544153092874
+      },
+      "365d": {
+        "unlock_tokens": 55812500.0,
+        "insider_tokens": 0.0,
+        "emission_tokens": 27644792.039937973,
+        "scenario_emission_tokens": 0.0,
+        "total_tokens": 83457292.03993797,
+        "unlock_pct_of_circulating": 5.562672691356731,
+        "emission_pct_of_circulating": 2.7552775765070354,
+        "pct_of_circulating": 8.317950267863766,
+        "projected_circulating": 1086796929.238462,
+        "unlock_value_usd": 14285153.562499998,
+        "emission_value_usd": 7075656.8778300835,
+        "value_usd": 21360810.440330084,
+        "days_of_volume": 0.842272884973454
+      }
+    },
+    "cliffs_next_90d": [],
+    "unlock_series": [
+      {
+        "date": "2023-10-30",
+        "insiders": 0.0,
+        "others": 0.0,
+        "emissions": null
+      },
+      {
+        "date": "2023-11-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2023-12-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-01-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-02-29",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-03-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-04-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-05-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-06-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-07-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-08-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-09-30",
+        "insiders": 0.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-10-30",
+        "insiders": 177348930.0,
+        "others": 266975000.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-11-30",
+        "insiders": 202011274.16666666,
+        "others": 272556250.0,
+        "emissions": null
+      },
+      {
+        "date": "2024-12-30",
+        "insiders": 226673618.33333334,
+        "others": 278137500.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-01-30",
+        "insiders": 251335962.5,
+        "others": 283718750.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-02-28",
+        "insiders": 275998306.6666667,
+        "others": 289299999.99999994,
+        "emissions": null
+      },
+      {
+        "date": "2025-03-30",
+        "insiders": 300660650.8333334,
+        "others": 294881250.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-04-30",
+        "insiders": 325322995.0,
+        "others": 300462500.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-05-30",
+        "insiders": 349985339.1666666,
+        "others": 306043750.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-06-30",
+        "insiders": 374647683.3333334,
+        "others": 311625000.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-07-30",
+        "insiders": 399310027.50000006,
+        "others": 317206249.99999994,
+        "emissions": null
+      },
+      {
+        "date": "2025-08-30",
+        "insiders": 423972371.66666675,
+        "others": 322787500.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-09-30",
+        "insiders": 448634715.8333333,
+        "others": 328368749.99999994,
+        "emissions": null
+      },
+      {
+        "date": "2025-10-30",
+        "insiders": 473297060.0,
+        "others": 333950000.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-11-30",
+        "insiders": 478197305.0,
+        "others": 339531250.0,
+        "emissions": null
+      },
+      {
+        "date": "2025-12-30",
+        "insiders": 483097550.0,
+        "others": 345112500.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-01-30",
+        "insiders": 487997795.0,
+        "others": 350693750.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-02-28",
+        "insiders": 492898040.0,
+        "others": 356275000.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-03-30",
+        "insiders": 497798285.0,
+        "others": 361856250.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-04-30",
+        "insiders": 502698530.0,
+        "others": 367437500.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-05-30",
+        "insiders": 507598775.0,
+        "others": 373018750.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-06-30",
+        "insiders": 512499020.0,
+        "others": 378600000.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-07-30",
+        "insiders": 517399265.0,
+        "others": 384181250.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-08-30",
+        "insiders": 522299510.0,
+        "others": 389762500.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-09-30",
+        "insiders": 527199755.0,
+        "others": 395343750.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-10-30",
+        "insiders": 532100000.0,
+        "others": 400925000.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-11-30",
+        "insiders": 532100000.0,
+        "others": 406506250.0,
+        "emissions": null
+      },
+      {
+        "date": "2026-12-30",
+        "insiders": 532100000.0,
+        "others": 412087500.0,
+        "emissions": null
+      },
+      {
+        "date": "2027-01-30",
+        "insiders": 532100000.0,
+        "others": 417668750.0,
+        "emissions": 2273686.3188774586
+      },
+      {
+        "date": "2027-02-28",
+        "insiders": 532100000.0,
+        "others": 423250000.0,
+        "emissions": 4475730.25880146
+      },
+      {
+        "date": "2027-03-30",
+        "insiders": 532100000.0,
+        "others": 428831250.0,
+        "emissions": 6758005.059929132
+      },
+      {
+        "date": "2027-04-30",
+        "insiders": 532100000.0,
+        "others": 434412500.0,
+        "emissions": 9120956.650667429
+      },
+      {
+        "date": "2027-05-30",
+        "insiders": 532100000.0,
+        "others": 439993750.0,
+        "emissions": 11412145.18030715
+      },
+      {
+        "date": "2027-06-30",
+        "insiders": 532100000.0,
+        "others": 445575000.0,
+        "emissions": 13784325.593515158
+      },
+      {
+        "date": "2027-07-30",
+        "insiders": 532100000.0,
+        "others": 451156250.0,
+        "emissions": 16084462.665422201
+      },
+      {
+        "date": "2027-08-30",
+        "insiders": 532100000.0,
+        "others": 456737500.0,
+        "emissions": 18465907.94549632
+      },
+      {
+        "date": "2027-09-30",
+        "insiders": 532100000.0,
+        "others": 462318750.0,
+        "emissions": 20852075.458924294
+      },
+      {
+        "date": "2027-10-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 23165774.84150791
+      },
+      {
+        "date": "2027-11-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 25405802.289262533
+      },
+      {
+        "date": "2027-12-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 27572501.95343399
+      },
+      {
+        "date": "2028-01-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 29815499.99561
+      },
+      {
+        "date": "2028-02-29",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 31990094.00312662
+      },
+      {
+        "date": "2028-03-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 34168581.019387245
+      },
+      {
+        "date": "2028-04-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 36423781.49464393
+      },
+      {
+        "date": "2028-05-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 38610205.80131936
+      },
+      {
+        "date": "2028-06-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 40873623.07152653
+      },
+      {
+        "date": "2028-07-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 43068013.58803582
+      },
+      {
+        "date": "2028-08-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 45339677.59098506
+      },
+      {
+        "date": "2028-09-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 47615544.06447744
+      },
+      {
+        "date": "2028-10-30",
+        "insiders": 532100000.0,
+        "others": 467900000.0,
+        "emissions": 49822004.12467408
+      }
+    ]
+  },
+  "flags": [
+    {
+      "severity": "high",
+      "text": "insiders hold 53.2% of the allocation"
+    },
+    {
+      "severity": "medium",
+      "text": "D30 volume is only 6% of D1"
+    }
+  ],
+  "profile": "HIGH RISK",
+  "errors": {}
+}
