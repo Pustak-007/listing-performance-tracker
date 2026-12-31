@@ -11,7 +11,8 @@ import requests
 
 # Minimum seconds between two requests to the same host. CoinGecko's keyless
 # tier is the strictest of the APIs used here.
-MIN_INTERVAL = {"api.coingecko.com": 4.0, "api.mexc.com": 0.2}
+MIN_INTERVAL = {"api.coingecko.com": 4.0, "api.mexc.com": 0.2,
+                "api.geckoterminal.com": 6.5}
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
