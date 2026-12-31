@@ -21,6 +21,9 @@ def load_token(path: str | Path) -> dict:
     for a in allocations:
         if a["schedule"]["type"] not in SCHEDULE_TYPES:
             raise ValueError(f"{path}: unknown schedule type {a['schedule']['type']!r}")
+    emissions = token.get("emissions")
+    if emissions and emissions.get("kind") not in ("issuance", "cap_scenario"):
+        raise ValueError(f"{path}: emissions.kind must be 'issuance' or 'cap_scenario'")
     if allocations and abs(sum(a["pct"] for a in allocations) - 100) > 0.5:
         raise ValueError(f"{path}: allocation percentages must sum to 100")
     return token
@@ -79,6 +82,29 @@ def upcoming_cliffs(token: dict, today: date, horizon_days: int = 90) -> list[di
     return found
 
 
+def emission_rate(emissions: dict, on: date) -> float:
+    """Annual rate (%) in force on a date: stepwise decay on each anniversary, with a floor."""
+    if on < emissions["start"]:
+        return 0.0
+    rate, step = emissions["annual_rate_pct"], emissions.get("first_decay")
+    decay = emissions.get("decay_pct_per_year", 0)
+    years = 0
+    while step and decay and add_months(step, 12 * years) <= on:
+        rate *= 1 - decay / 100
+        years += 1
+    return max(rate, emissions.get("floor_pct", 0))
+
+
+def emitted_tokens(emissions: dict | None, base_supply: float, start: date, end: date) -> float:
+    """Tokens issued between two dates, compounding daily on the growing supply."""
+    if not emissions:
+        return 0.0
+    supply = base_supply
+    for offset in range((end - start).days):
+        supply += supply * emission_rate(emissions, start + timedelta(days=offset)) / 100 / 365
+    return supply - base_supply
+
+
 def analyse(token: dict, market: dict, today: date) -> dict:
     """Combine the token's schedule with live market figures."""
     mc, fdv = market.get("market_cap_usd"), market.get("fdv_usd")
@@ -86,32 +112,56 @@ def analyse(token: dict, market: dict, today: date) -> dict:
     supply = token.get("supply") or {}
     total = supply.get("total")
     circulating = market.get("circulating_supply")
+    emissions = token.get("emissions")
+    scenario = bool(emissions) and emissions["kind"] == "cap_scenario"
+    base = market.get("total_supply") or total
     out = {"fdv_to_mcap": fdv / mc if mc and fdv else None,
-           "annual_inflation_cap_pct": supply.get("annual_inflation_pct"),
-           "insider_pct": None, "unlocks": {}, "cliffs_next_90d": [], "unlock_series": []}
-    if not token.get("allocations") or not total:
+           "emissions": None, "insider_pct": None, "unlocks": {},
+           "cliffs_next_90d": [], "unlock_series": []}
+    if emissions and base:
+        out["emissions"] = {"kind": emissions["kind"], "note": emissions.get("note"),
+                            "current_annual_rate_pct": emission_rate(emissions, today),
+                            "base_supply": base}
+    allocations = token.get("allocations") or []
+    if not allocations or not total:
         return out
 
-    out["insider_pct"] = sum(a["pct"] for a in token["allocations"] if a.get("insider"))
+    out["insider_pct"] = sum(a["pct"] for a in allocations if a.get("insider"))
     out["cliffs_next_90d"] = upcoming_cliffs(token, today)
     for days in (30, 90, 365):
         later = today + timedelta(days=days)
-        tokens = unlocked_tokens(token, later) - unlocked_tokens(token, today)
-        usd = tokens * price if price else None
+        unlock = unlocked_tokens(token, later) - unlocked_tokens(token, today)
+        emitted = emitted_tokens(emissions, base, today, later) if base else 0.0
+        issued = 0.0 if scenario else emitted  # a governance cap is not real issuance
+        added = unlock + issued
+        value = lambda tokens: tokens * price if price else None
+        pct = lambda tokens: 100 * tokens / circulating if circulating else None
         out["unlocks"][f"{days}d"] = {
-            "tokens": tokens,
+            "unlock_tokens": unlock,
             "insider_tokens": unlocked_tokens(token, later, True) - unlocked_tokens(token, today, True),
-            "pct_of_circulating": 100 * tokens / circulating if circulating else None,
-            "value_usd": usd,
-            "days_of_volume": usd / volume if usd is not None and volume else None,
+            "emission_tokens": issued,
+            "scenario_emission_tokens": emitted if scenario else 0.0,
+            "total_tokens": added,
+            "unlock_pct_of_circulating": pct(unlock),
+            "emission_pct_of_circulating": pct(issued),
+            "pct_of_circulating": pct(added),
+            "projected_circulating": circulating + added if circulating else None,
+            "unlock_value_usd": value(unlock),
+            "emission_value_usd": value(issued),
+            "value_usd": value(added),
+            "days_of_volume": value(added) / volume if price and volume else None,
         }
-    starts = [a["schedule"]["start"] for a in token["allocations"] if "start" in a["schedule"]]
+
+    starts = [a["schedule"]["start"] for a in allocations if "start" in a["schedule"]]
     month = 0
     while starts and month <= 60:
         on = add_months(min(starts), month)
-        out["unlock_series"].append({"date": on.isoformat(),
-                                     "insiders": unlocked_tokens(token, on, True),
-                                     "others": unlocked_tokens(token, on) - unlocked_tokens(token, on, True)})
+        row = {"date": on.isoformat(), "insiders": unlocked_tokens(token, on, True),
+               "others": unlocked_tokens(token, on) - unlocked_tokens(token, on, True),
+               "emissions": None}
+        if emissions and base and on >= today:  # projected forward only
+            row["emissions"] = emitted_tokens(emissions, base, today, on)
+        out["unlock_series"].append(row)
         month += 1
     return out
 
@@ -130,10 +180,12 @@ def risk_flags(analysis: dict, retention: dict | None = None, depth: dict | None
 
     check(analysis.get("fdv_to_mcap"), 3, 5, "FDV is {:.1f}x circulating market cap")
     check(analysis.get("insider_pct"), 30, 50, "insiders hold {:.1f}% of the allocation")
-    check(analysis.get("annual_inflation_cap_pct"), 5, 15, "inflation up to {:.1f}% a year")
+    emissions = analysis.get("emissions") or {}
+    if emissions.get("kind") == "issuance":
+        check(emissions.get("current_annual_rate_pct"), 5, 15, "emissions run at {:.1f}% a year")
     quarter = (analysis.get("unlocks") or {}).get("90d") or {}
-    check(quarter.get("pct_of_circulating"), 3, 10, "next 90 days unlock {:.1f}% of circulating supply")
-    check(quarter.get("days_of_volume"), 1, 5, "next 90 days of unlocks equal {:.1f} days of average volume")
+    check(quarter.get("pct_of_circulating"), 3, 10, "next 90 days of unlocks and emissions add {:.1f}% to circulating supply")
+    check(quarter.get("days_of_volume"), 1, 5, "next 90 days of new supply equals {:.1f} days of average volume")
     for cliff in analysis.get("cliffs_next_90d") or []:
         flags.append({"severity": "high", "text": f"cliff for {cliff['name']} on {cliff['date']}"})
     d30 = ((retention or {}).get("retention_vs_d1") or {}).get("D30")

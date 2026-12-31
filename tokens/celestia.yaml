@@ -1,0 +1,43 @@
+# Official Celestia sources, read 2026-12-31 (see `sources`).
+# Choices made here that the sources do not state are marked ASSUMPTION.
+name: Celestia
+data_status: documented
+coingecko_id: celestia
+mexc_symbol: TIAUSDT
+sources:
+  - "Allocation, unlocks, inflation history: https://docs.celestia.org/learn/TIA/staking-governance-supply/"
+  - "2.5% rate and 6.7% annual disinflation to 1.5%: https://cips.celestia.org/cip-041.html"
+supply:
+  total: 1000000000            # at genesis
+emissions:
+  kind: issuance               # staking rewards are unlocked on receipt
+  start: 2025-11-01            # v6 upgrade, November 2025 (ASSUMPTION: first of month)
+  annual_rate_pct: 2.5
+  decay_pct_per_year: 6.7
+  first_decay: 2026-10-31      # ASSUMPTION: steps on the genesis anniversary
+  floor_pct: 1.5
+  note: "protocol inflation: 2.5% from v6, falling 6.7% a year to 1.5%"
+# ASSUMPTION: "continuous" unlocking is modelled in monthly steps, and year 1 is
+# 2024-10-30 as the docs state for yearly intervals.
+allocations:
+  - name: Public allocation
+    pct: 20.00
+    schedule: {type: tge, start: 2023-10-31}
+  - name: R&D and ecosystem (unlocked at launch, 25%)
+    pct: 6.6975
+    schedule: {type: tge, start: 2023-10-31}
+  - name: R&D and ecosystem (years 1-4, 75%)
+    pct: 20.0925
+    schedule: {type: cliff_linear, start: 2023-10-30, cliff_months: 12, cliff_pct: 0, months: 48}
+  - name: Initial core contributors
+    pct: 17.64
+    insider: true
+    schedule: {type: cliff_linear, start: 2023-10-30, cliff_months: 12, cliff_pct: 33.33, months: 36}
+  - name: Early backers, seed
+    pct: 15.90
+    insider: true
+    schedule: {type: cliff_linear, start: 2023-10-30, cliff_months: 12, cliff_pct: 33.33, months: 24}
+  - name: Early backers, series A and B
+    pct: 19.67
+    insider: true
+    schedule: {type: cliff_linear, start: 2023-10-30, cliff_months: 12, cliff_pct: 33.33, months: 24}

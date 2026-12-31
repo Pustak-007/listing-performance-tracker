@@ -8,7 +8,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import dune, market, report, tokenomics
+from . import dune, geckoterminal, market, report, tokenomics
 from .http import FetchError, HttpClient
 
 
@@ -26,7 +26,8 @@ def build(token: dict, http: HttpClient, use_dune: bool = True, offline: bool = 
 
     data = {"name": token["name"], "data_status": token["data_status"],
             "generated_at": now.strftime("%Y-%m-%d %H:%M UTC"), "market": {}, "retention": None,
-            "depth": None, "flow": None, "listing_time": None, "onchain": None}
+            "depth": None, "flow": None, "listing_time": None, "onchain": None, "dex": None,
+            "sources": token.get("sources") or []}
     listing_ms = None
 
     if offline:
@@ -47,6 +48,11 @@ def build(token: dict, http: HttpClient, use_dune: bool = True, offline: bool = 
             data["flow"] = attempt("mexc trades", lambda: market.recent_flow(http, symbol))
 
         chain = token.get("onchain")
+        if chain:
+            data["dex"] = attempt("geckoterminal", lambda: geckoterminal.activity(
+                http, chain["blockchain"], chain["address"]))
+        else:
+            data["dex_note"] = "no EVM DEX token configured"
         if not use_dune:
             data["onchain_note"] = "skipped (--no-dune)"
         elif not chain or not listing_ms:
@@ -72,9 +78,12 @@ def append_snapshot(data: dict, path: Path) -> None:
     if not depth or not flow:
         return
     band = depth["bands"]["2.0%"]
+    sample = (data.get("dex") or {}).get("sample") or {}
     row = {"generated_at": data["generated_at"], "spread_bps": round(depth["spread_bps"], 2),
            "bid_2pct_usdt": round(band["bid_usdt"]), "ask_2pct_usdt": round(band["ask_usdt"]),
-           "taker_buy_share": flow["taker_buy_share"]}
+           "taker_buy_share": flow["taker_buy_share"],
+           "dex_sampled_wallets": sample.get("unique_wallets"),
+           "dex_sample_hours": round(sample["window_hours"], 2) if sample else None}
     new = not path.exists()
     with path.open("a", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(row))

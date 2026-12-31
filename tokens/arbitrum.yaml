@@ -5,12 +5,21 @@ name: Arbitrum
 data_status: documented
 coingecko_id: arbitrum
 mexc_symbol: ARBUSDT
+sources:
+  - "https://docs.arbitrum.foundation/airdrop-eligibility-distribution"
 onchain:
   blockchain: arbitrum
   address: "0x912CE59144191C1204E64559FE8253a0e49E6548"
 supply:
   total: 10000000000          # initial supply
-  annual_inflation_pct: 2     # documented maximum, not necessarily minted
+emissions:
+  # The docs state a maximum of 2% inflation per year. That is a governance cap,
+  # NOT actual issuance, so it is shown as a separate scenario and left out of
+  # projected circulating supply and sell pressure.
+  kind: cap_scenario
+  start: 2024-03-16           # ASSUMPTION: scenario start, one year after launch
+  annual_rate_pct: 2
+  note: "2% governance cap scenario; not actual issuance"
 allocations:
   - name: Team, contributors and advisors
     pct: 26.94

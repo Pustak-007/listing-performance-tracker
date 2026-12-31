@@ -22,7 +22,7 @@ def test_month_end_clamp():
 
 
 def test_shipped_token_files_load():
-    for name in ("arbitrum", "example_synthetic"):
+    for name in ("arbitrum", "celestia", "example_synthetic"):
         t.load_token(ROOT / "tokens" / f"{name}.yaml")
 
 
@@ -38,3 +38,23 @@ def test_missing_market_values_stay_missing():
     token = t.load_token(ROOT / "tokens" / "arbitrum.yaml")
     result = t.analyse(token, {}, date(2026, 12, 31))
     assert result["fdv_to_mcap"] is None and result["unlocks"]["90d"]["value_usd"] is None
+
+
+def test_emission_decay_and_floor():
+    e = {"start": date(2025, 11, 1), "annual_rate_pct": 2.5, "decay_pct_per_year": 6.7,
+         "first_decay": date(2026, 10, 31), "floor_pct": 1.5}
+    assert t.emission_rate(e, date(2025, 10, 1)) == 0
+    assert t.emission_rate(e, date(2026, 10, 30)) == 2.5
+    assert t.emission_rate(e, date(2026, 10, 31)) == pytest.approx(2.5 * 0.933)
+    assert t.emission_rate(e, date(2060, 1, 1)) == 1.5
+
+
+def test_issuance_adds_to_sell_pressure_but_cap_scenario_does_not():
+    market = {"circulating_supply": 5e9, "total_supply": 1e10, "price_usd": 1.0}
+    arb = t.analyse(t.load_token(ROOT / "tokens" / "arbitrum.yaml"), market, date(2026, 12, 31))["unlocks"]["90d"]
+    assert arb["emission_tokens"] == 0 and arb["scenario_emission_tokens"] > 0
+    assert arb["total_tokens"] == arb["unlock_tokens"]
+    tia = t.analyse(t.load_token(ROOT / "tokens" / "celestia.yaml"), market, date(2026, 12, 31))["unlocks"]["90d"]
+    assert tia["emission_tokens"] > 0
+    assert tia["total_tokens"] == pytest.approx(tia["unlock_tokens"] + tia["emission_tokens"])
+    assert tia["projected_circulating"] == pytest.approx(5e9 + tia["total_tokens"])

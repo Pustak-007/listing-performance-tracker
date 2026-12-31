@@ -4,7 +4,14 @@ name: Example Token (SYNTHETIC)
 data_status: illustrative
 supply:
   total: 1000000000
-  annual_inflation_pct: 6
+emissions:                    # SYNTHETIC
+  kind: issuance
+  start: 2026-02-01
+  annual_rate_pct: 8
+  decay_pct_per_year: 15
+  first_decay: 2027-02-01
+  floor_pct: 2
+  note: "synthetic decaying schedule"
 market:                       # used only because there is no real market
   price_usd: 0.50
   market_cap_usd: 60000000
