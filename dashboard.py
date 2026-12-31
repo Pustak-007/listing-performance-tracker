@@ -43,7 +43,7 @@ def money(v):
     return f"${v:,.0f}"
 
 
-st.set_page_config(page_title="Listing performance tracker", layout="wide")
+st.set_page_config(page_title="Tokenomics & Post-Launch Listing Performance Tracker", layout="wide")
 st.markdown("<style>.block-container{padding-top:2.2rem;padding-bottom:1rem}"
             "[data-testid='stMetricValue']{font-size:1.35rem}</style>", unsafe_allow_html=True)
 

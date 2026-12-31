@@ -1,10 +1,22 @@
-# Tokenomics and post-launch listing performance tracker
+# Tokenomics & Post-Launch Listing Performance Tracker
 
 Builds a listing feedback report for a token: D1/D7/D30 volume retention,
 order-book depth, unique active traders, taker/maker flow, tokenomics (FDV vs
 market cap, unlocks, emissions, insider allocation) and risk flags, with a
 one-screen Streamlit dashboard. Recent on-chain activity comes from
 GeckoTerminal; daily on-chain history comes from SQL on Dune.
+
+## Features
+
+- **Post-launch metrics:** D1/D7/D30 volume retention, order-book depth, unique
+  active traders and taker/maker flow
+- **Structured feedback reports** in Markdown and JSON, plus the dashboard
+- **Tokenomics and sell-pressure risk:** FDV vs circulating market cap,
+  cliff/linear unlock schedules, inflation emissions and insider allocation
+- **Risk flags** for high-risk profiles during listing reviews
+
+[What is and is not verified](#what-is-and-is-not-verified) states what has been
+run live.
 
 ## Architecture
 
