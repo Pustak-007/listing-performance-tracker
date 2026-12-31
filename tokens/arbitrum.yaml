@@ -1,0 +1,37 @@
+# Allocation and lockups from the Arbitrum DAO docs, read 2026-12-31:
+# https://docs.arbitrum.foundation/airdrop-eligibility-distribution
+# Simplifications made here (not from that page) are marked ASSUMPTION.
+name: Arbitrum
+data_status: documented
+coingecko_id: arbitrum
+mexc_symbol: ARBUSDT
+onchain:
+  blockchain: arbitrum
+  address: "0x912CE59144191C1204E64559FE8253a0e49E6548"
+supply:
+  total: 10000000000          # initial supply
+  annual_inflation_pct: 2     # documented maximum, not necessarily minted
+allocations:
+  - name: Team, contributors and advisors
+    pct: 26.94
+    insider: true
+    # ASSUMPTION: 25% at the one-year cliff (the page gives the 4-year lockup and
+    # monthly unlocks, not the cliff size); advisors treated like the team.
+    schedule: {type: cliff_linear, start: 2023-03-16, cliff_months: 12, cliff_pct: 25, months: 48}
+  - name: Investors
+    pct: 17.53
+    insider: true
+    schedule: {type: cliff_linear, start: 2023-03-16, cliff_months: 12, cliff_pct: 25, months: 48}
+  - name: DAO treasury
+    pct: 35.28
+    schedule: {type: discretionary}   # released by governance, no fixed schedule
+  - name: Arbitrum Foundation
+    pct: 7.5
+    # ASSUMPTION: documented linear 4-year lockup modelled in monthly steps
+    schedule: {type: linear, start: 2023-04-17, months: 48}
+  - name: User airdrop
+    pct: 11.62
+    schedule: {type: tge, start: 2023-03-23}
+  - name: DAO airdrop
+    pct: 1.13
+    schedule: {type: tge, start: 2023-03-23}

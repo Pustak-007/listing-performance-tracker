@@ -1,0 +1,28 @@
+# SYNTHETIC EXAMPLE. This token does not exist; every number is invented to
+# show the schedule format and the cliff flag. Run with --offline.
+name: Example Token (SYNTHETIC)
+data_status: illustrative
+supply:
+  total: 1000000000
+  annual_inflation_pct: 6
+market:                       # used only because there is no real market
+  price_usd: 0.50
+  market_cap_usd: 60000000
+  fdv_usd: 500000000
+  circulating_supply: 120000000
+  avg_daily_volume_30d_usd: 4000000
+allocations:
+  - name: Team
+    pct: 20
+    insider: true
+    schedule: {type: cliff_linear, start: 2026-02-01, cliff_months: 12, cliff_pct: 25, months: 48}
+  - name: Investors
+    pct: 18
+    insider: true
+    schedule: {type: cliff_linear, start: 2026-02-01, cliff_months: 12, cliff_pct: 25, months: 36}
+  - name: Ecosystem
+    pct: 50
+    schedule: {type: linear, start: 2026-02-01, months: 60}
+  - name: Launch circulation
+    pct: 12
+    schedule: {type: tge, start: 2026-02-01}
